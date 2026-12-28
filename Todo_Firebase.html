@@ -204,8 +204,7 @@ function diffTasks(before,after){
 }
 async function mutate(fn){
  if(!owner||!seen||importing||initial)throw Error('初回のデータ取り込みを完了してください。');
- const old=state.data;
- state.data=copy(old);
+ const old=copy(state.data);
  try{
  fn(state.data.tasks);state.data.updatedAt=now();
  const batch=F.writeBatch(db),ops=diffTasks(old.tasks,state.data.tasks);
