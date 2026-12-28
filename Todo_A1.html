@@ -20,13 +20,14 @@ body,button,input,select,textarea{font-family:"Noto Sans JP","Yu Gothic UI",sans
 .app .side{background:#152b46;color:#c6d4e4;border:0;gap:3px}.app .side .on{background:#294b72;color:white;font-weight:600}.app .side small{color:#8ea6bf;display:flex;align-items:center;justify-content:space-between}.app .logo{color:#fff;font-size:22px;font-weight:600;letter-spacing:-.03em}.app .logo i{background:#3f7fe5;font:600 20px/30px "Noto Sans JP",sans-serif}.app .side .dot{filter:brightness(1.3)}.app .body{background:#fff}.app .head h1{font-size:24px;font-weight:600;color:#20364d;letter-spacing:-.025em}.app .head h1 span{font-size:12px;color:#8493a6;font-weight:400;letter-spacing:0}.app .group{font:600 14px/1.6 "Noto Sans JP",sans-serif;color:#385675;margin-top:23px}.app .group:after{background:#e2e8f0}.app form{background:#f7faff;border:1px solid #ccd9eb;border-radius:10px;box-shadow:none;padding:6px 8px 6px 14px}.app form input{background:transparent;font-size:15px}.app form:focus-within{box-shadow:0 0 0 2px #d9e7ff}.app .primary{background:#245dc2;border-radius:8px;font-size:14px;font-weight:600}.app .row{background:transparent;box-shadow:none;border:0;border-bottom:1px solid #e7ecf3;border-radius:0;padding:10px 0;margin:0}.app .task{font-size:15px;font-weight:400;letter-spacing:.01em}.app .tag{font-size:11px;font-weight:500;max-width:120px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;padding:3px 7px}.app .side button{font-size:14px;font-weight:500;padding:10px 12px;overflow-wrap:anywhere}.app .side button span{font-size:12px;font-weight:400}.app .check{appearance:none;display:grid;place-content:center;width:20px;height:20px;border:1.5px solid #b2c0d1;border-radius:5px}.app .check:checked{background:#245dc2;border-color:#245dc2}.app .check:checked::after{content:"✓";color:white;font-size:13px;font-weight:700}.app .side .manage-tags{padding:2px 7px;font-size:18px;color:#b8cce2}.tag-edit-row{display:flex;align-items:center;gap:5px;margin:8px 0}.tag-edit-row input{flex:1;min-width:0}.tag-edit-row button{white-space:nowrap}.tag-manage-top{white-space:nowrap}.app #newTag{min-width:0}
 @container(max-width:625px){.app .body{padding:18px 12px}.app .row{display:grid;grid-template-columns:24px minmax(0,1fr) 58px 29px 29px 29px;grid-template-rows:auto auto;gap:3px 4px;padding:7px 0;align-items:center}.app .row .grip{display:none}.app .row .check{grid-area:1/1;margin:0}.app .row .task{grid-area:1/2/2/7;font-size:15px;padding:2px 0;line-height:1.45}.app .row .tag{grid-area:2/2;justify-self:start;max-width:100%;font-size:11px;padding:3px 6px}.app .row .move{grid-area:2/3;transform:none;justify-self:stretch;display:flex;gap:0}.app .row .move button{width:29px;padding:3px 0;min-height:29px}.app .row .plan,.app .row .star,.app .row .edit{padding:4px;justify-self:stretch;min-height:29px;display:flex;justify-content:center;align-items:center}.app .row .plan{grid-area:2/4}.app .row .star{grid-area:2/5;font-size:21px}.app .row .edit{grid-area:2/6}.app .head h1{font-size:20px}.app .head .actions button{font-size:12px;padding:5px}.app .group{margin-top:18px}}
 #dlg{max-height:calc(100dvh - 24px);overflow:auto}#dlg .task-dates{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:12px;line-height:1.6;color:#64768a;border-top:1px solid #e7ecf3;padding:12px 0;margin:8px 0 14px}#dlg .task-dates dt,#dlg .task-dates dd{margin:0}#dlg .task-dates dd{color:#334b63;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#dlg .actions{gap:6px;flex-wrap:nowrap}#dlg .actions button{min-height:40px;padding:8px 10px;white-space:nowrap}#dlg .actions .primary{background:#245dc2;color:#fff;padding:8px 18px}#dlg .actions .primary:hover{background:#1744ae}@media(max-width:320px){#dlg{padding:16px}#dlg .actions button{padding:6px}#dlg .actions .primary{padding:6px 12px}}
+#settingsMsg{color:#26734f}#settingsMsg.error{color:#a34425}.drive-state{padding:12px;border:1px solid #d9e1ea;border-radius:10px;background:#f6f8fb;color:#31475e;font-weight:600}.drive-state.ok{color:#16684b;background:#edf8f1;border-color:#cde7d7}.drive-state.warn{color:#85561b;background:#fff8e9;border-color:#ecd9ab}.drive-main{margin:12px 0}.drive-main button.primary{background:#245dc2;color:white}.modal button:disabled{opacity:.45;cursor:default}.file-choice{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;text-align:left;padding:12px;border:1px solid #d9e1ee;background:#fff;margin:6px 0}.file-choice small{color:#63758b;font-size:12px}.conflict-entry{font-size:12px;border-top:1px solid #e0e7ef;padding:8px;overflow-wrap:anywhere}.config summary{margin-bottom:6px}
 </style><body><main><div id="app" class="app v1"></div></main><dialog id="dlg"></dialog><div id="undoBar" hidden><span id="undoText"></span><button id="undoBtn">元に戻す</button></div><button id="settingsBtn" hidden></button><dialog class="modal" id="settings"><header class="modal-head"><h2>保存設定</h2><button id="closeSettings" type="button" aria-label="閉じる">閉じる</button></header>
 <div class="modal-body">
 <div class="section"><h3>現在の保存先</h3><div class="activeSource"><strong id="sourceName"></strong><span class="hint" id="sourceDetail"></span></div><p id="settingsMsg" class="hint" role="status"></p></div>
 <div class="section"><h3>保存先を変更</h3><div class="actions"><button id="browserBtn">このブラウザ</button><button id="folderBtn">フォルダを選択</button></div><p class="hint" id="folderHint">PC上のフォルダ（Synology Drive・Google Drive同期フォルダを含む）へ tasks.json を保存できます。同期フォルダは原則1台で編集してください。</p></div>
-<div class="section"><h3>Google Drive</h3><p class="hint">スマホ・PCで同じファイルを開けます。初回はHTTPSでの配信とGoogle Cloudの設定が必要です。</p>
-<details class="config"><summary>初期設定</summary><label class="field">OAuthクライアントID<input id="clientId" placeholder="…apps.googleusercontent.com" autocomplete="off"></label><label class="field">APIキー（ファイル選択用）<input id="apiKey" autocomplete="off"></label><label class="field">Cloudプロジェクト番号<input id="projectNumber" inputmode="numeric" autocomplete="off"></label><button id="saveConfig">設定を保存</button><p class="hint">Drive API・Picker APIを有効にし、Webアプリのクライアントに配信元を登録してください。OAuthクライアントシークレットは不要です。<a href="https://developers.google.com/workspace/drive/picker/guides/web-picker?hl=ja" target="_blank" rel="noopener">公式設定資料</a></p></details>
-<div class="actions"><button id="authBtn">Googleに接続</button><button id="createDrive">新規ファイルを作成</button><button id="pickDrive">既存ファイルを開く</button><button id="disconnect">認証を解除</button></div><p class="hint" id="driveHint"></p></div>
+<div class="section"><h3>Google Drive</h3><div id="driveState" class="drive-state" role="status"></div><p class="hint" id="driveHint"></p><div class="actions drive-main"><button id="authBtn" class="primary">Googleに接続</button><button id="openShared">共有データを開く</button><button id="syncNow">今すぐ同期</button></div><div id="driveFiles" hidden></div><p class="hint" id="fileHelp"></p>
+<details class="config"><summary>初期設定（通常は不要）</summary><label class="field">OAuthクライアントID<input id="clientId" placeholder="…apps.googleusercontent.com" autocomplete="off"></label><label class="field">APIキー（別のファイルを選ぶ場合のみ）<input id="apiKey" type="password" autocomplete="off"></label><label class="field">Cloudプロジェクト番号<input id="projectNumber" inputmode="numeric" autocomplete="off"></label><button id="saveConfig">設定を保存</button><p class="hint">Drive API・Picker APIを有効にし、Webアプリのクライアントに配信元を登録してください。OAuthクライアントシークレットは不要です。<a href="https://developers.google.com/workspace/drive/picker/guides/web-picker?hl=ja" target="_blank" rel="noopener">公式設定資料</a></p></details>
+<details class="config"><summary>その他の操作</summary><div class="actions"><button id="createDrive">新規ファイルを作成</button><button id="pickDrive">別のJSONファイルを選択</button><button id="disconnect">認証を解除</button></div></details><details class="config" id="conflictBox" hidden><summary>同時編集の履歴</summary><div id="conflictList"></div></details></div>
 <div class="section"><h3>データの入出力</h3><div class="actions"><button id="exportBtn">JSON書き出し</button><button id="importBtn">JSON読み込み</button><input class="file-input" id="importFile" type="file" accept=".json,application/json"></div><p class="hint">書き出したファイルはメモ帳で確認できます。読み込みは現在の保存先のデータを置き換えます。</p></div>
 </div></dialog>
 <script>
@@ -36,9 +37,12 @@ const copy=v=>JSON.parse(JSON.stringify(v));
 const now=()=>new Date().toISOString();
 const uid=()=>globalThis.crypto?.randomUUID?.() || 't-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
 const defaultTags=()=>({0:"仕事",1:"不動産",2:"個人",3:"未分類"});
-const blank=()=>({schemaVersion:3,tags:defaultTags(),revision:0,updatedAt:now(),tasks:[]});
-const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const sameTasks=(a,b)=>equal(a.tasks,b.tasks)&&equal(a.tags,b.tags);
+const DEFAULT_CONFIG={clientId:"982997789007-42o2v3ql2duamb080damljpv2er5h8rd.apps.googleusercontent.com",apiKey:"",projectNumber:"982997789007"};
+const blank=()=>({schemaVersion:3,tags:defaultTags(),revision:0,updatedAt:now(),tasks:[],conflicts:[]});
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+const sortTasks=v=>[...v].sort((a,b)=>a.id.localeCompare(b.id));
+const sameTasks=(a,b)=>equal(sortTasks(a.tasks),sortTasks(b.tasks))&&equal(a.tags,b.tags)&&equal(a.conflicts||[],b.conflicts||[]);
 function validate(v){
  if(!v||![1,2,3].includes(v.schemaVersion)||!Number.isSafeInteger(v.revision)||v.revision<0||!validTime(v.updatedAt)||!Array.isArray(v.tasks))throw Error('対応していないJSON形式です（schemaVersion: 1 / 2 / 3）。');
  const tags=v.schemaVersion===3?Object.assign({},v.tags):defaultTags();
@@ -49,46 +53,56 @@ function validate(v){
  if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||typeof t.title!=='string'||!t.title.trim()||t.title.length>2000||typeof t.completed!=='boolean'||!validTime(t.createdAt)||!validTime(t.updatedAt))throw Error('不正なタスク、またはIDの重複があります。');
  ids.add(t.id);return {rank:Number.isFinite(t.rank)?t.rank:i*1024,today:t.today===true,star:t.star===true,c:Number.isSafeInteger(t.c)&&Object.hasOwn(tags,t.c)?t.c:3,id:t.id,title:t.title,completed:t.completed,createdAt:t.createdAt,updatedAt:t.updatedAt,completedAt:t.completed&&validTime(t.completedAt)?t.completedAt:null};
  });
- return {schemaVersion:3,tags,revision:v.revision,updatedAt:v.updatedAt,tasks};
+ return {schemaVersion:3,tags,revision:v.revision,updatedAt:v.updatedAt,tasks,conflicts:Array.isArray(v.conflicts)?v.conflicts.filter(c=>c&&typeof c==='object'&&typeof c.id==='string'&&validTime(c.at)&&typeof c.field==='string').slice(-100):[]};
 }
 function validTime(v){return typeof v==='string'&&Number.isFinite(Date.parse(v));}
 function serialize(v){return JSON.stringify(v,null,2)+'\n';}
-function merge(base,local,remote,resolve){
+function merge(base,local,remote){
  const b=new Map(base.tasks.map(t=>[t.id,t])),l=new Map(local.tasks.map(t=>[t.id,t])),r=new Map(remote.tasks.map(t=>[t.id,t]));
- const result=[];
- for(const id of new Set([...l.keys(),...r.keys(),...b.keys()])){
- const a=b.get(id),x=l.get(id),y=r.get(id);let z;
- if(equal(x,a))z=y;else if(equal(y,a)||equal(x,y))z=x;else z=resolve(x,y);
- if(z)result.push(z);
+ const result=[],logs=new Map([...(base.conflicts||[]),...(local.conflicts||[]),...(remote.conflicts||[])].map(c=>[c.id,c]));
+ const note=(id,field,x,y,z)=>{const entry={id:id+':'+field+':'+local.updatedAt+':'+remote.updatedAt,at:now(),taskId:id,field,local:x??null,remote:y??null,chosen:z??null};if(!logs.has(entry.id))logs.set(entry.id,entry)};
+ const meaningful=t=>{if(!t)return t;const {updatedAt,...rest}=t;return rest};
+ for(const id of new Set([...r.keys(),...l.keys(),...b.keys()])){
+  const a=b.get(id),x=l.get(id),y=r.get(id);let z;
+  if(equal(meaningful(x),meaningful(a)))z=y;
+  else if(equal(meaningful(y),meaningful(a)))z=x;
+  else if(equal(meaningful(x),meaningful(y)))z=(!y||x&&Date.parse(x.updatedAt)>Date.parse(y.updatedAt))?x:y;
+  else if(!x||!y){z=x||y;note(id,'削除と編集',x,y,z);}
+  else {const recent=Date.parse(x.updatedAt)>Date.parse(y.updatedAt)?x:y;z={...recent};
+    const fields=['title','c','today','star','rank'];
+    for(const f of fields){if(equal(x[f],a?.[f]))z[f]=y[f];else if(equal(y[f],a?.[f])||equal(x[f],y[f]))z[f]=x[f];else{z[f]=recent[f];if(f!=='rank')note(id,f,x[f],y[f],z[f]);}}
+    const comp=t=>t?[t.completed,t.completedAt??null]:undefined;const cx=comp(x),cy=comp(y),ca=comp(a);let c;
+    if(equal(cx,ca))c=cy;else if(equal(cy,ca)||equal(cx,cy))c=cx;else {c=comp(recent);if(cx[0]!==cy[0])note(id,'completed',cx,cy,c)}
+    [z.completed,z.completedAt]=c;z.updatedAt=recent.updatedAt;z.createdAt=Date.parse(x.createdAt)<=Date.parse(y.createdAt)?x.createdAt:y.createdAt;
+  }
+  if(z)result.push(z);
  }
  const tags={};
  for(const key of new Set([...Object.keys(base.tags),...Object.keys(local.tags),...Object.keys(remote.tags)])){
- const a=base.tags[key],x=local.tags[key],y=remote.tags[key];let z;
- if(x===a)z=y;else if(y===a||x===y)z=x;else {const answer=prompt('タグ名の変更が重複しました。\n1: '+(x??'削除')+'\n2: '+(y??'削除'));if(answer!=='1'&&answer!=='2')throw Error('タグの競合を解決してください。');z=answer==='1'?x:y;}
- if(z!==undefined)tags[key]=z;
+  const a=base.tags[key],x=local.tags[key],y=remote.tags[key];let z;
+  if(x===a)z=y;else if(y===a||x===y)z=x;else{z=x===undefined?y:y===undefined?x:Date.parse(local.updatedAt)>Date.parse(remote.updatedAt)?x:y;note('tag:'+key,'タグ名',x,y,z);}
+  if(z!==undefined)tags[key]=z;
  }
  tags[3]=tags[3]||'未分類';
- return {...remote,tags,tasks:result.map(t=>Object.hasOwn(tags,t.c)?t:{...t,c:3})};
+ return {...remote,tags,tasks:result.map(t=>Object.hasOwn(tags,t.c)?t:{...t,c:3}),conflicts:[...logs.values()].slice(-100)};
 }
-function resolveConflict(local,remote){
- const desc=t=>t?t.title+'（'+(t.completed?'完了':'未完了')+'）':'削除';
- const choice=prompt('同じタスクが別の端末で変更されました。\n1: この端末  '+desc(local)+'\n2: 保存先  '+desc(remote)+'\n1 または 2 を入力してください。キャンセルで保存を保留します。');
- if(choice==='1')return local;if(choice==='2')return remote;throw Error('競合の解決待ちです。再試行してください。');
-}
-let db,state={mode:'browser',data:blank(),base:blank(),browserData:null,dirty:false,config:{},fileId:null,handle:null,fileName:null},ready=false,storageOK=true,filter=0,editing=null,undo=null,undoTimer,composing=false,token=null,expires=0,tokenClient=null,chain=Promise.resolve(),busy=0,issue='',info='',timer,refreshQueued=false;
+let db,state={mode:'browser',data:blank(),base:blank(),browserData:null,dirty:false,config:{...DEFAULT_CONFIG},lastSync:null,fileId:null,handle:null,fileName:null},ready=false,storageOK=true,filter=0,editing=null,undo=null,undoTimer,composing=false,token=null,expires=0,tokenClient=null,chain=Promise.resolve(),busy=0,issue='',info='',timer,refreshQueued=false,authPending=false,authTimer=null,filesLoading=false,driveFiles=null,driveFilesError='';
 function openDb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(Error('IndexedDB未対応'));const q=indexedDB.open('todo-a1-v2',1);q.onupgradeneeded=()=>q.result.createObjectStore('app');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(Error('他の画面でデータを使用中'));});}
 function getState(){return new Promise((res,rej)=>{const q=db.transaction('app','readonly').objectStore('app').get('state');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
 async function persist(){if(!db){storageOK=false;return false;}try{await new Promise((res,rej)=>{const tr=db.transaction('app','readwrite');tr.objectStore('app').put(state,'state');tr.oncomplete=res;tr.onerror=()=>rej(tr.error);tr.onabort=()=>rej(tr.error);});storageOK=true;return true;}catch(e){storageOK=false;return false;}}
 function source(){return state.mode==='folder'?'指定フォルダ':state.mode==='drive'?'Google Drive':'このブラウザ';}
 function detail(){return state.mode==='folder'?(state.handle?.name||'未選択')+'/tasks.json':state.mode==='drive'?(state.fileName||'tasks.json')+'（ID: '+state.fileId+'）':'この端末のブラウザ内';}
 function status(){if(!$('status'))return;
- const last=state.data.updatedAt?new Date(state.data.updatedAt).toLocaleString('ja-JP'):'';
+ const last=state.mode==='drive'?(state.lastSync?new Date(state.lastSync).toLocaleString('ja-JP'):'未確認'):(state.data.updatedAt?new Date(state.data.updatedAt).toLocaleString('ja-JP'):'');const connected=hasToken();
  $('sourceName').textContent=source();$('sourceDetail').textContent=detail();
- $('status').textContent=source()+' · '+(issue?issue:state.dirty?(busy?'保存・同期中…':'未保存の変更あり'):!storageOK?'ブラウザへの記録不可（JSONを書き出してください）':busy?'確認中…':'保存済み '+last);
- $('status').classList.toggle('bad',!!issue||state.dirty||!storageOK);
- $('retry').hidden=!(issue||state.dirty||!storageOK);
- $('settingsMsg').textContent=issue||info;
- $('driveHint').textContent=token&&Date.now()<expires?'Google認証済み':'未認証（Googleに接続してください）';
+ $('status').textContent=source()+' · '+(state.mode==='drive'&&!connected?(state.dirty?'端末に保存・再接続待ち':'再接続が必要'):issue?issue:state.dirty?(busy?'保存・同期中…':'同期待ち（端末に保存済み）'):!storageOK?'ブラウザへの記録不可（JSON書き出し）':busy?'確認中…':(state.mode==='drive'?'同期済み ':'保存済み ')+last);
+ $('status').classList.toggle('bad',!!issue||state.dirty||!storageOK||(state.mode==='drive'&&!connected));
+ $('retry').hidden=!(issue||state.dirty||!storageOK||(state.mode==='drive'&&!connected));
+ $('settingsMsg').textContent=issue||info;$('settingsMsg').classList.toggle('error',!!issue);
+ const linked=state.mode==='drive',cloud=$('driveState');cloud.textContent=linked?(connected?(issue?'同期エラー（データは端末に保持）':state.dirty?'同期待ち':busy?'同期確認中…':'共有データを使用中'):'オフライン・再接続待ち'):(connected?'認証済み・共有データ未選択':'Google Drive未接続');cloud.className='drive-state '+(linked&&connected&&!issue&&!state.dirty?'ok':linked||connected?'warn':'');
+ $('driveHint').textContent=linked?'最終同期：'+last+(connected?'':' / 変更は端末に保持されます。'):connected?'「共有データを開く」を押すと、他の端末から保存したファイルを選べます。':'Googleに接続すると共有データを探します。';
+ $('authBtn').disabled=connected||authPending;$('authBtn').textContent=connected?'Google認証済み':authPending?'認証中…':linked?'Googleに再接続':'Googleに接続';$('openShared').disabled=!connected||filesLoading||busy>0;$('syncNow').disabled=!connected||!linked||busy>0;$('createDrive').disabled=!connected||busy>0||filesLoading||driveFiles===null||driveFiles.length>0;$('pickDrive').disabled=!connected||busy>0||!state.config.apiKey;$('disconnect').disabled=!connected||busy>0;
+ const history=state.data.conflicts||[];$('conflictBox').hidden=!history.length;$('conflictList').replaceChildren(...history.slice(-15).reverse().map(c=>{const el=document.createElement('div');el.className='conflict-entry';const format=v=>typeof v==='object'?JSON.stringify(v):String(v??'削除');el.textContent=new Date(c.at).toLocaleString('ja-JP')+' | '+c.field+'　採用: '+format(c.chosen)+' / この端末: '+format(c.local)+' / Drive: '+format(c.remote);return el}));
  $('warning').hidden=storageOK;
  $('warning').textContent=!storageOK?'ブラウザの保存機能を利用できません。データをJSONで書き出してください。':'HTMLを直接開いています。ブラウザ内保存の継続性は環境によって異なります。指定フォルダまたはJSON書き出しをご利用ください。';
  if(!window.showDirectoryPicker){$('folderBtn').disabled=true;$('folderHint').textContent='このブラウザではフォルダ選択に対応していません。PC版Chrome/Edge、またはJSON入出力をご利用ください。';}
@@ -186,11 +200,16 @@ function manageTags(){
 }
 function taskDate(v){return validTime(v)?new Date(v).toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'未記録';}
 function editTask(t){editing=t;dlg.onclose=()=>{editing=null;if(state.dirty)schedule()};dlg.innerHTML='<h2>タスクの編集</h2><label>タスク名<input id="title" maxlength="2000" value="'+esc(t.title)+'"></label><label>タグ<select id="category">'+options(t.c)+'</select></label><label><input type="checkbox" id="today" '+(t.today?'checked':'')+'> 今日やる</label><dl class="task-dates"><dt>登録日時</dt><dd>'+esc(taskDate(t.createdAt))+'</dd><dt>更新日時</dt><dd>'+esc(taskDate(t.updatedAt))+'</dd><dt>完了日時</dt><dd>'+esc(t.completed?taskDate(t.completedAt):'未完了')+'</dd></dl><div class="actions"><button class="del" id="del">削除</button><button onclick="dlg.close()">キャンセル</button><button class="primary" id="save">保存</button></div>';dlg.showModal();$('save').onclick=()=>{let title=$('title').value.trim();if(!title)return;change(t.id,{title,c:+$('category').value,today:$('today').checked});dlg.close()};$('title').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('save').click()};$('del').onclick=()=>{if(confirm('このタスクを削除しますか？')){remove(t.id);dlg.close()}}}
-function requireToken(){if(!token||Date.now()>=expires){token=null;throw Error('Google認証が必要です。保存設定から接続してください。');}return token;}
+function hasToken(){return !!token&&Date.now()<expires;}
+ function tokenKey(){return 'todo-drive-session-v1:'+state.config.clientId}
+ function rememberToken(){try{sessionStorage.setItem(tokenKey(),JSON.stringify({token,expires}));}catch(e){}}
+ function clearToken(){try{sessionStorage.removeItem(tokenKey())}catch(e){}token=null;expires=0;tokenClient=null;}
+ function restoreToken(){try{const saved=JSON.parse(sessionStorage.getItem(tokenKey())||'null');if(saved&&typeof saved.token==='string'&&saved.expires>Date.now()){token=saved.token;expires=saved.expires}else clearToken()}catch(e){clearToken()}}
+ function requireToken(){if(!hasToken()){clearToken();throw Error('Google認証が必要です。保存設定から再接続してください。');}return token;}
 async function request(url,opts={}){
  const t=requireToken();const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
  try{const res=await fetch(url,{...opts,headers:{...opts.headers,Authorization:'Bearer '+t},signal:controller.signal});
- if(res.status===401){token=null;throw Error('Google認証の期限切れです。再接続してください。');}
+ if(res.status===401){clearToken();throw Error('Google認証の期限切れです。再接続してください。');}
  if(!res.ok)throw Error('Google Drive エラー '+res.status+'（権限・通信・ファイルの状態を確認してください）');return res;
  }catch(e){if(e.name==='AbortError')throw Error('通信がタイムアウトしました。');throw e;}finally{clearTimeout(timeout);}
 }
@@ -213,22 +232,22 @@ async function writeFolder(handle,data,create=false){await folderPermission(hand
 async function sync(){
  if(state.mode==='browser'){issue='';await persist();return;}
  const external=state.mode==='drive'?await readDrive(state.fileId):{data:await readFolder(state.handle)},remote=external.data;
- if(!state.dirty){if(!equal(remote,state.data)){state.data=copy(remote);state.base=copy(remote);if(!editing)render();}issue='';await persist();return;}
- const next=merge(state.base,state.data,remote,resolveConflict);next.schemaVersion=3;
+ if(!state.dirty){if(!equal(remote,state.data)){state.data=copy(remote);state.base=copy(remote);if(!editing)render();}if(state.mode==='drive')state.lastSync=now();issue='';await persist();return;}
+ const next=merge(state.base,state.data,remote);const oldCount=(state.data.conflicts||[]).length;next.schemaVersion=3;
  if(!sameTasks(next,remote)){
  next.revision=Math.max(remote.revision,state.data.revision)+1;next.updatedAt=now();
- if(state.mode==='drive')await writeDrive(state.fileId,next,external.version);else{
+ if(state.mode==='drive'){await writeDrive(state.fileId,next,external.version);const verified=await readDrive(state.fileId);if(!sameTasks(verified.data,next))throw Error('別端末の更新が重なりました。端末の変更を保持し、自動再試行します。');}else{
  const check=await readFolder(state.handle);if(!equal(check,remote))throw Error('フォルダ内のデータが更新されました。再試行してください。');await writeFolder(state.handle,next);
  }
  }else{next.revision=remote.revision;next.updatedAt=remote.updatedAt;}
- state.data=copy(next);state.base=copy(next);state.dirty=false;issue='';await persist();if(!editing)render();
+ state.data=copy(next);state.base=copy(next);state.dirty=false;if(state.mode==='drive')state.lastSync=now();issue='';if((next.conflicts||[]).length>oldCount)info='同時編集を統合しました。異なる変更内容は「同時編集の履歴」に残しています。';await persist();if(!editing)render();
 }
-function queueRefresh(){if(!ready||refreshQueued||editing||dragged!==null)return;if(state.mode==='drive'&&!token&&!state.dirty)return;refreshQueued=true;enqueue(sync).finally(()=>refreshQueued=false);}
-async function retrySave(){if(state.mode==='folder'&&state.handle){try{await state.handle.requestPermission({mode:'readwrite'});}catch(e){issue=e.message;status();}}if(state.mode==='drive'&&(!token||Date.now()>=expires)){$('settingsBtn').click();return;}queueRefresh();};
+function queueRefresh(){if(!ready||refreshQueued||editing||dragged!==null)return;if(state.mode==='drive'&&!hasToken()){status();return;}refreshQueued=true;enqueue(sync).finally(()=>refreshQueued=false);}
+async function retrySave(){if(state.mode==='folder'&&state.handle){try{await state.handle.requestPermission({mode:'readwrite'});}catch(e){issue=e.message;status();}}if(state.mode==='drive'&&!hasToken()){$('settingsBtn').click();return;}queueRefresh();};
 async function canSwitch(){if(!state.dirty)return true;await sync();if(state.dirty)throw Error('未保存データがあります。再試行してください。');return true;}
 async function switchTo(mode,data,extra={}){
  if(state.mode==='browser')state.browserData=copy(state.data);
- state.mode=mode;state.data=copy(data);state.base=copy(data);state.dirty=false;state.fileId=null;state.fileName=null;state.handle=null;Object.assign(state,extra);if(mode==='browser')state.browserData=copy(data);
+ state.mode=mode;state.lastSync=mode==='drive'?now():null;state.data=copy(data);state.base=copy(data);state.dirty=false;state.fileId=null;state.fileName=null;state.handle=null;Object.assign(state,extra);if(mode==='browser')state.browserData=copy(data);
  clearUndo();issue='';info='保存先を変更しました。';await persist();render();
 }
 function confirmOpen(data){return confirm('保存先の既存データを開きます。\n'+data.tasks.length+'件・更新 '+new Date(data.updatedAt).toLocaleString('ja-JP')+'\n現在の保存先のデータは残ります。');}
@@ -244,21 +263,30 @@ $('folderBtn').onclick=async()=>{try{
 const scriptLoads=new Map();
 function loadScript(url){if(scriptLoads.has(url))return scriptLoads.get(url);const p=new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>{s.remove();rej(Error('Googleライブラリの読み込みに失敗しました。'));};document.head.append(s);});scriptLoads.set(url,p);p.catch(()=>scriptLoads.delete(url));return p;}
 function driveOrigin(){if(location.protocol!=='https:'&&!(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)))throw Error('Google Drive連携はHTTPS（または設定済みlocalhost）で開いてください。');}
-$('saveConfig').onclick=()=>enqueue(async()=>{if(state.mode==='drive'&&state.dirty)throw Error('未保存の変更を解決してから設定を変更してください。');const config={clientId:$('clientId').value.trim(),apiKey:$('apiKey').value.trim(),projectNumber:$('projectNumber').value.trim()};if(!config.clientId.endsWith('.apps.googleusercontent.com'))throw Error('OAuthクライアントIDを確認してください。');state.config=config;token=null;expires=0;tokenClient=null;await persist();issue='';info='Google設定を保存しました。Googleに接続してください。';status();});
+$('saveConfig').onclick=()=>enqueue(async()=>{if(state.mode==='drive'&&state.dirty)throw Error('未保存の変更を解決してから設定を変更してください。');const config={clientId:$('clientId').value.trim(),apiKey:$('apiKey').value.trim(),projectNumber:$('projectNumber').value.trim()};if(!config.clientId.endsWith('.apps.googleusercontent.com'))throw Error('OAuthクライアントIDを確認してください。');const changed=state.config.clientId!==config.clientId;if(changed){clearToken();driveFiles=null;}state.config=config;await persist();issue='';info=hasToken()?'設定を保存しました。認証は継続しています。':'Google設定を保存しました。Googleに接続してください。';status();});
 let gisReady=false;
 async function prepareGis(){driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');await loadScript('https://accounts.google.com/gsi/client');gisReady=true;}
-$('authBtn').onclick=async()=>{try{
- driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');
- if(!gisReady){await prepareGis();info='認証準備ができました。もう一度「Googleに接続」を押してください。';issue='';status();return;}
- tokenClient=google.accounts.oauth2.initTokenClient({client_id:state.config.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:response=>{if(response.error){issue='Google認証に失敗しました。';status();return;}token=response.access_token;expires=Date.now()+Number(response.expires_in||3600)*1000-30000;issue='';info='Googleに接続しました。';status();if(state.mode==='drive')queueRefresh();},error_callback:e=>{issue='Google認証画面を開けませんでした。ポップアップ設定を確認してください。';status();}});
- tokenClient.requestAccessToken({prompt:'select_account'});
- }catch(e){issue=e.message;status();}};
-$('disconnect').onclick=()=>{const t=token;token=null;expires=0;if(t&&globalThis.google?.accounts?.oauth2)google.accounts.oauth2.revoke(t,()=>{});issue='';info='Google認証を解除しました。';status();};
+async function findDriveFiles(){
+ requireToken();filesLoading=true;driveFilesError='';$('fileHelp').textContent='共有データを確認中…';status();try{let files=[],page='';do{const q=new URLSearchParams({q:"trashed = false and name = 'tasks.json'",fields:'nextPageToken,files(id,name,modifiedTime)',pageSize:'100',orderBy:'modifiedTime desc'});if(page)q.set('pageToken',page);const response=await (await request('https://www.googleapis.com/drive/v3/files?'+q)).json();files.push(...(response.files||[]));page=response.nextPageToken||'';}while(page);driveFiles=files;renderDriveFiles();return files}catch(e){driveFiles=null;driveFilesError=e.message;$('fileHelp').textContent='共有データを取得できませんでした。'+e.message;throw e}finally{filesLoading=false;status()}
+ }
+ function renderDriveFiles(){const box=$('driveFiles');box.replaceChildren();box.hidden=!driveFiles?.length;const linked=state.mode==='drive';$('fileHelp').textContent=linked?'別のファイルを開く必要はありません。':driveFiles?.length?'保存済みの共有データを選択してください。':'共有データがありません。「その他の操作」から新規作成できます。';for(const f of driveFiles||[]){const btn=document.createElement('button');btn.className='file-choice';btn.type='button';const name=document.createElement('span');name.textContent=f.name+(f.id===state.fileId?'（使用中）':'');const date=document.createElement('small');date.textContent=taskDate(f.modifiedTime);btn.append(name,date);btn.disabled=f.id===state.fileId;btn.onclick=()=>openSharedFile(f.id);box.append(btn)}}
+ function openSharedFile(id){return enqueue(async()=>{await canSwitch();const result=await readDrive(id);if(state.mode==='drive'&&state.fileId===id){await sync();return}if(state.data.tasks.length&&!confirm('Google Driveの共有データ（'+result.data.tasks.length+'件）を開きます。現在の端末データは元の保存先に残ります。続行しますか？'))return;await switchTo('drive',result.data,{fileId:id,fileName:result.name});renderDriveFiles();$('driveFiles').hidden=true;info='共有データの同期を開始しました。';status()})}
+ $('openShared').onclick=()=>enqueue(async()=>{const files=await findDriveFiles();if(files.length===1&&state.mode!=='drive'&&state.data.tasks.length===0){const result=await readDrive(files[0].id);await switchTo('drive',result.data,{fileId:files[0].id,fileName:result.name});$('driveFiles').hidden=true;info='共有データの同期を開始しました。';status()}});
+ $('syncNow').onclick=()=>queueRefresh();
+ function authComplete(){authPending=false;clearTimeout(authTimer);status()}
+ $('authBtn').onclick=async()=>{if(hasToken()||authPending)return;try{
+  driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');
+  if(!gisReady){authPending=true;status();await prepareGis();authPending=false;info='認証準備ができました。もう一度「Googleに接続」を押してください。';issue='';status();return;}
+  authPending=true;issue='';info='Google認証画面でアカウントを選択してください。';status();authTimer=setTimeout(()=>{authComplete();info='認証画面が閉じた場合は再接続してください。';status()},120000);
+  tokenClient=google.accounts.oauth2.initTokenClient({client_id:state.config.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:response=>{authComplete();if(response.error||!response.access_token){issue='Google認証に失敗しました。';status();return;}token=response.access_token;expires=Date.now()+Number(response.expires_in||3600)*1000-30000;rememberToken();issue='';info='Googleに接続しました。';status();if(state.mode==='drive'){queueRefresh()}else {$('openShared').click()}},error_callback:e=>{authComplete();issue='Google認証画面が閉じたか、ポップアップが開けませんでした。';status();}});
+  tokenClient.requestAccessToken({prompt:'select_account'});
+ }catch(e){authComplete();issue=e.message;status();}};
+ $('disconnect').onclick=()=>{clearToken();driveFiles=null;$('driveFiles').hidden=true;issue='';info='このタブのGoogle認証を解除しました。データは残っています。';status();};
 $('createDrive').onclick=()=>enqueue(async()=>{
- requireToken();await canSwitch();const data=chooseNew();if(!data)return;
+ requireToken();await canSwitch();const files=await findDriveFiles();if(files.length){info='既存の共有データがあります。新規作成せずに共有データを開いてください。';status();return}const data=copy(state.data);if(!confirm('現在のタスク '+data.tasks.length+'件をGoogle Driveに保存しますか？'))return;
  const boundary='todo_'+uid();const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'tasks.json',mimeType:'application/json'})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+serialize(data)+'\r\n--'+boundary+'--\r\n';
  const created=await (await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();
- const check=await readDrive(created.id);await switchTo('drive',check.data,{fileId:created.id,fileName:created.name});
+ const check=await readDrive(created.id);await switchTo('drive',check.data,{fileId:created.id,fileName:created.name});driveFiles=[{id:created.id,name:created.name,modifiedTime:now()}];renderDriveFiles();$('driveFiles').hidden=true;
 });
 let pickerReady=false;
 $('pickDrive').onclick=async()=>{try{
@@ -268,18 +296,18 @@ $('pickDrive').onclick=async()=>{try{
  $('settings').close();
  new google.picker.PickerBuilder().addView(view).setOAuthToken(requireToken()).setDeveloperKey(apiKey).setAppId(projectNumber).setOrigin(location.origin).setTitle('TodoのJSONファイルを選択').setCallback(response=>{if(response.action!==google.picker.Action.PICKED)return;const id=response.docs[0].id;enqueue(async()=>{await canSwitch();const result=await readDrive(id);if(confirmOpen(result.data))await switchTo('drive',result.data,{fileId:id,fileName:result.name});});}).build().setVisible(true);
  }catch(e){issue=e.message;status();}};
-$('settingsBtn').onclick=()=>{const config=state.config||{};$('clientId').value=config.clientId||'';$('apiKey').value=config.apiKey||'';$('projectNumber').value=config.projectNumber||'';status();$('settings').showModal();if(config.clientId&&location.protocol==='https:')prepareGis().catch(()=>{});};
+$('settingsBtn').onclick=()=>{const config=state.config||DEFAULT_CONFIG;$('clientId').value=config.clientId||'';$('apiKey').value=config.apiKey||'';$('projectNumber').value=config.projectNumber||'';status();$('settings').showModal();if(config.clientId&&location.protocol==='https:')prepareGis().catch(()=>{});if(hasToken()&&state.mode!=='drive'&&driveFiles===null&&!filesLoading)$('openShared').click();};
 $('closeSettings').onclick=()=>$('settings').close();
 $('exportBtn').onclick=()=>enqueue(()=>{const blob=new Blob([serialize(state.data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tasks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);info='JSONを書き出しました（端末のダウンロード先を確認してください）。';status();});
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;enqueue(async()=>{if(file.size>5*1024*1024)throw Error('5MBを超えるJSONは読み込めません。');const data=validate(JSON.parse(await file.text()));if(!confirm('現在の保存先を '+data.tasks.length+'件のデータで置き換えますか？\n必要な場合は先にJSONを書き出してください。'))return;await canSwitch();clearUndo();await mutate(tasks=>{state.data.tags=copy(data.tags);tasks.splice(0,tasks.length,...data.tasks)});});};
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;enqueue(async()=>{if(file.size>5*1024*1024)throw Error('5MBを超えるJSONは読み込めません。');const data=validate(JSON.parse(await file.text()));if(!confirm('現在の保存先を '+data.tasks.length+'件のデータで置き換えますか？\n必要な場合は先にJSONを書き出してください。'))return;await canSwitch();clearUndo();await mutate(tasks=>{state.data.tags=copy(data.tags);state.data.conflicts=copy(data.conflicts||[]);tasks.splice(0,tasks.length,...data.tasks)});});};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueRefresh();});
 window.addEventListener('online',queueRefresh);
 window.addEventListener('beforeunload',e=>{if(state.dirty||!storageOK){e.preventDefault();e.returnValue='';}});
-setInterval(()=>{if(!document.hidden&&state.mode!=='browser'&&!issue.includes('競合の解決待ち'))queueRefresh();},30000);
-(async()=>{try{db=await openDb();const saved=await getState();if(saved){saved.data=validate(saved.data);saved.base=validate(saved.base);state={...state,...saved};}else await persist();}
+setInterval(()=>{if(!document.hidden&&state.mode!=='browser')queueRefresh();},10000);
+(async()=>{try{db=await openDb();const saved=await getState();if(saved){saved.data=validate(saved.data);saved.base=validate(saved.base);state={...state,...saved,config:{...DEFAULT_CONFIG,...saved.config}};if(!state.config.clientId)state.config.clientId=DEFAULT_CONFIG.clientId;if(!state.config.projectNumber)state.config.projectNumber=DEFAULT_CONFIG.projectNumber;}else await persist();}
  catch(e){storageOK=false;issue='保存データの読み込みに失敗しました。JSON書き出しで退避してください。';db=null;}
- ready=true;render();if(state.mode==='folder')queueRefresh();else if(state.mode==='drive'){issue='Googleに再接続してください。';status();}})();
+ restoreToken();ready=true;render();if(location.protocol==='https:'&&state.config.clientId)prepareGis().catch(()=>{});if(state.mode==='folder'||state.mode==='drive'&&hasToken())queueRefresh();else if(state.mode==='drive'){info='Googleに再接続してください。未同期の変更は端末に保持しています。';status();}})();
 </script>
 </body>
 </html>
