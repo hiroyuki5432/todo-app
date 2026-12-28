@@ -1,0 +1,249 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Todo A1</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif;color:#192d42;background:#edf1f6}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:7px 10px;border-radius:8px}button:hover{background:#eaf1f9;color:#1b58bc}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #79aaff}header{background:#12243b;color:white;padding:16px max(4vw,15px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}header strong{letter-spacing:.04em}header nav{display:flex;gap:3px;background:#233850;padding:4px;border-radius:10px}header nav button{font-size:14px;color:#c5d3e4}header nav .on{background:white;color:#162e49;font-weight:700}header small{margin-left:auto;color:#c4d2e5}header>button{border:1px solid #55647b;font-size:13px}main{max-width:1170px;padding:0 22px;margin:auto}.intro{display:flex;align-items:center;justify-content:space-between;margin:20px 0;gap:14px;font-size:14px}.intro button{white-space:nowrap;border:1px solid #bccada}.app{background:white;min-height:560px;border-radius:19px;box-shadow:0 12px 38px #182d4810;overflow:hidden;border:1px solid #dce4ee;container-type:inline-size;margin:auto}.app.mobile{max-width:400px}.frame{display:grid;grid-template-columns:210px 1fr;min-height:570px}.side{padding:28px 16px;background:#f7f9fc;border-right:1px solid #e5ebf2;display:flex;flex-direction:column;gap:5px}.logo{display:flex;gap:10px;align-items:center;font-weight:750;font-size:21px;letter-spacing:-.7px;margin:0 10px 26px}.logo i{background:#245edf;color:white;font:700 20px/30px system-ui;width:30px;text-align:center;border-radius:9px}.side button,.filters button{display:flex;align-items:center;gap:10px;font-size:14px;text-align:left;padding:10px 12px}.side button span{margin-left:auto}.side .on,.filters .on{background:#e5edff;color:#225ad0;font-weight:650}.side small{margin:22px 12px 5px;color:#60758a}.side .store{margin-top:auto}.dot{width:8px;height:8px;background:var(--c);border-radius:50%;display:inline-block;flex:none}.body{padding:32px 38px;min-width:0}.head,.actions,.row,.filters,form,.bottom{display:flex;align-items:center;gap:10px}.head{justify-content:space-between;margin-bottom:22px}h1{margin:0;letter-spacing:-.04em;font-size:25px}h1 span{font-size:15px;color:#667991;font-weight:500;margin-left:10px}.muted,.bottom{font-size:13px;color:#64768c}.actions{gap:2px}.actions button{display:flex;gap:6px;align-items:center;font-size:14px}svg{width:18px;height:18px;flex:none}form{padding:6px 7px 6px 15px;border:1px solid #9ab5ee;border-radius:12px;box-shadow:0 2px 7px #245edf10;background:white;color:#2d62d6}input,select{min-width:0;border:1px solid #d8e0eb;border-radius:8px;padding:9px;background:white}form input{padding:7px 0;border:0;flex:1;font-size:16px;color:#162a42}form input:focus{outline:none}form:focus-within{box-shadow:0 0 0 3px #dce7ff}.primary{background:#245edf;color:white;font-weight:600;padding:9px 17px}.primary:hover{background:#1744ae;color:white}.filters{margin:18px 0 4px;gap:4px;flex-wrap:wrap}.filters button{padding:6px 10px}.row{padding:13px 0;border-bottom:1px solid #e8edf3;gap:12px}.task{flex:1;text-align:left;min-width:0;overflow-wrap:anywhere;padding:4px 0;font-size:16px;font-weight:500}.done .task{text-decoration:line-through;color:#7d8a9a}.check{width:22px;height:22px;accent-color:#235bd6;cursor:pointer;flex:none;margin:0}.star{font-size:23px;line-height:1;color:#91a1b4;padding:7px 3px}.gold{color:#df9008}.tag{font-size:12px;white-space:nowrap;border-radius:6px;background:var(--bg);color:var(--c);padding:3px 8px}.edit{color:#657b94;display:flex;padding:8px}.bottom{justify-content:space-between;margin-top:20px}.bottom button{font-size:13px;color:#265dad}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.lane{background:#f4f7fa;border-radius:13px;padding:14px;min-width:0}.lane h3{margin:2px 0 14px;font-size:15px;display:flex;gap:8px;align-items:center}.lane .row{background:white;margin-bottom:10px;padding:12px;border-radius:10px;box-shadow:0 2px 5px #1e364408;flex-wrap:wrap;gap:7px}.lane .task{flex-basis:70%;font-size:15px}.lane .edit{margin-left:auto}.lane .check{width:19px;height:19px}.lane .star{font-size:19px}.focus{max-width:760px;margin:auto}.focus .head{padding:25px;background:#173651;border-radius:16px;color:white}.focus .head .muted{color:#cadced}.focus .head h1{font-size:29px}.ring{width:76px;height:76px;border-radius:50%;background:conic-gradient(#6ce1c3 var(--p),#ffffff22 0);display:grid;place-items:center}.ring b{background:#173651;width:64px;height:64px;display:grid;place-items:center;border-radius:50%}.focus .row{padding:17px 0}.group{margin:22px 0 0;font-size:14px;color:#546c82}.empty{padding:27px 0;color:#6b7d92;text-align:center}.foot{font-size:13px;text-align:center;color:#60748d;padding:18px 0 35px}dialog{width:min(420px,95%);border:none;border-radius:16px;padding:24px;color:#20334c}dialog::backdrop{background:#142a4766}dialog h2{margin:0 0 18px;font-size:20px}dialog label{display:block;margin-bottom:16px}dialog label input:not([type=checkbox]),dialog select{display:block;width:100%;margin-top:5px}dialog .actions{justify-content:flex-end;gap:8px}.del{color:#af3434;margin-right:auto}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:12px;background:#172e49;color:white;white-space:nowrap;box-shadow:0 5px 22px #1234}#toast button{color:#96dfef}#toast button:hover{color:#153052}.onlySmall{display:none}
+@container(max-width:820px){.frame{display:block}.side{display:none}.onlySmall{display:flex}.body{padding:22px}.board{grid-template-columns:1fr}.lane .task{flex-basis:48%}.head{margin-bottom:16px}.filters{gap:2px}.filters button{font-size:13px}.filters select{font-size:13px;padding:6px}.tag{padding:2px 4px}}
+@container(max-width:540px){.body{padding:18px 14px}.row{gap:7px;display:grid;grid-template-columns:24px 1fr 28px 30px;row-gap:3px}.task{font-size:16px}.tag{grid-row:2;grid-column:2;justify-self:start}.star{grid-column:3;grid-row:1}.edit{grid-column:4;grid-row:1;padding:5px}.lane .row{display:flex}.head h1{font-size:21px}.bottom{align-items:flex-start;flex-wrap:wrap}.focus .head{padding:16px}.actions button{padding:7px}.focus .head h1{font-size:24px}form{padding-left:10px;gap:6px}form button{padding:9px 12px}.filters button{padding:5px 7px}}
+@media(max-width:640px){header{gap:8px;padding:12px}header nav{order:4;width:100%}header nav button{flex:1;font-size:13px;padding:7px 0}header small{display:none}header>button{margin-left:auto}main{padding:0 9px}.intro{font-size:13px;margin:12px 5px}.intro button{display:none}.app{border-radius:13px}}
+
+body{background:#eff2f6}header{background:white;color:#1f3347;border-bottom:1px solid #dce2eb;padding:12px 3vw;justify-content:center}header nav{background:#edf1f6;flex-wrap:wrap}header nav button{color:#46576d}header nav .on{box-shadow:0 1px 4px #1b364819}header small{display:none}header>button{border-color:#dde4ed}main{max-width:1210px}.intro{margin:16px 0}.side button span{font-size:12px;font-variant-numeric:tabular-nums}.body{padding:32px 4cqw}.tag{min-width:58px;text-align:center}.row{transition:background .14s}.row:hover{background:#778fab0b}.side .store{font-size:13px}.bottom{margin-top:18px}.side svg{stroke-width:1.8}.logo i{font-style:normal}.app{--ink:#245edf}.primary,.logo i{background:var(--ink)}.check{accent-color:var(--ink)}.app form{color:var(--ink)}.group{display:flex;align-items:center;gap:10px}.group:after{content:"";height:1px;background:#dfe5e9;flex:1}.group span{font-weight:400}
+.v1{--ink:#165fcf}.v1 .side{background:#112844;color:#c4d3e5;border:0}.v1 .logo{color:white}.v1 .logo i{background:#4285ff}.v1 .side .on,.v1 .side button:hover{background:#264970;color:white}.v1 .side small{color:#9fb4cd}.v1 .side .dot{filter:brightness(1.65)}.v1 .row{padding:9px 2px}.v1 .head{margin-bottom:18px}.v1 .group{margin-top:20px;color:#285077}.v1 form{background:#f5f9ff;border-color:#bdd6fb}.v1 form input{background:transparent}.v1 .check,.v2 .check,.v3 .check{appearance:none;display:grid;place-content:center;border:1.7px solid #aabbcf;border-radius:50%;width:21px;height:21px}.app .row .check:checked{background:var(--ink);border-color:var(--ink)}.v1 .check:checked:after,.v2 .check:checked:after,.v3 .check:checked:after{content:"✓";color:white;font-size:14px;font-weight:700}
+@container(max-width:540px){.app .body{padding:18px 12px}.app .row{gap:4px 6px}.app .tag{min-width:0;text-align:left}.v3 .row{padding:9px}.v4 .row{padding:6px 0}.v1 .body{border-top:6px solid #112844}.app .task{font-size:16px}}
+.modal{width:min(600px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid #d9e2ed;border-radius:14px;color:#203047;background:#fff;box-shadow:0 20px 80px #152c5144}.modal::backdrop{background:#14263966}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}.modal-head h2{margin:0;font-size:19px}.modal-body{padding:18px 20px}.section{margin-bottom:22px}.section:last-child{margin-bottom:0}.section h3{font-size:15px;margin:0 0 6px}.hint{font-size:13px;color:var(--muted);margin:6px 0 10px;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px}.field{display:block;font-size:13px;color:var(--muted);margin:12px 0}.field input{width:100%;padding:9px;border:1px solid #ccd6e3;border-radius:7px;margin-top:4px;font-size:14px}.activeSource{background:#eef3f9;padding:12px;border-radius:9px;overflow-wrap:anywhere}.activeSource strong{display:block}details.config{border:1px solid var(--line);padding:12px;border-radius:9px;margin:8px 0 12px}details.config summary{cursor:pointer;font-size:14px;font-weight:bold}a{color:#245d9c}#settingsMsg{white-space:pre-wrap;overflow-wrap:anywhere}.file-input{display:none}
+
+main{padding:28px 18px}.frame{min-height:calc(100dvh - 58px)}.side{min-height:620px}.modal-head{background:white;color:#203047;justify-content:space-between}.modal .actions{flex-wrap:wrap;gap:9px;justify-content:flex-start}.modal .actions button,.modal-head button,#retry{border:1px solid #d9e1ee}.modal .field input{color:#203047}.modal .actions button{font-size:14px}.bottom{flex-wrap:wrap;gap:5px}.bad,#settingsMsg{color:#a34425}.notice{font-size:13px;color:#815020;background:#fff5dd;padding:10px;border-radius:8px;margin-top:12px}.grip{cursor:grab;letter-spacing:-2px;font-size:19px;color:#8396b1;user-select:none;display:flex;align-items:center}.row{gap:9px}.row.before{box-shadow:inset 0 3px #3684ff}.row.after{box-shadow:inset 0 -3px #3684ff}.move{display:flex}.move button{padding:5px 7px;color:#345886;font-size:17px}.move button:disabled{opacity:.22;cursor:default}.plan{display:flex;padding:7px;color:#8194ae}.plan.active{color:#185ac8;background:#edf5ff}.group{margin-bottom:5px}.hintline{font-size:12px;color:#61778e;margin-top:10px}#undoBar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#142c48;color:white;padding:10px 18px;border-radius:10px;white-space:nowrap;z-index:3}#undoBar button{color:#a8dfff}#undoBar button:hover{color:#184788}.app .task{cursor:pointer}.onlySmall{display:none}.app form{margin-bottom:10px}.row .edit{padding:6px}.row .check{flex-shrink:0}#dlg input[type=checkbox]{width:17px;height:17px}#dlg .actions{justify-content:flex-end}.head .actions{flex-wrap:wrap}button[hidden],[hidden]{display:none!important}
+@container(max-width:820px){.onlySmall{display:flex}.side{display:none}.frame{display:block}.grip{display:none}.body{padding:20px}}
+@container(max-width:625px){.app .row{display:grid;grid-template-columns:26px 1fr 36px 34px 34px;grid-template-rows:auto auto;gap:0 3px;padding:10px 0}.row .task{grid-area:1/2/2/6;text-align:left}.row .check{grid-area:1/1}.row .tag{grid-area:2/2;justify-self:start}.row .move{grid-area:2/3/3/5;justify-self:end;transform:translateX(-68px)}.row .star{grid-area:2/4}.row .edit{grid-area:2/5}.row .plan{grid-area:2/3}.move button{padding:6px 9px}.body .head h1{font-size:21px}.tag{font-size:11px}.body .head{gap:4px}.head .actions button{padding:5px}.hintline{display:none}}
+@media(max-width:680px){main{padding:0}.app{border-radius:0;border:0}.frame{min-height:100dvh}.app .body{padding:18px 12px}.modal-head{padding:12px}}
+
+.v1 .row .check:checked:after{content:"✓";color:white;font-size:14px;font-weight:700}
+@container(max-width:625px){.app .row{grid-template-columns:26px 1fr 72px 34px 34px 34px}.row .task{grid-column:2/7}.row .move{grid-area:2/3;transform:none}.row .plan{grid-area:2/4}.row .star{grid-area:2/5}.row .edit{grid-area:2/6}.row .tag{padding:2px 4px;min-width:0}.row .move button{padding:6px 8px}}
+</style><body><main><div id="app" class="app v1"></div></main><dialog id="dlg"></dialog><div id="undoBar" hidden><span id="undoText"></span><button id="undoBtn">元に戻す</button></div><button id="settingsBtn" hidden></button><dialog class="modal" id="settings"><header class="modal-head"><h2>保存設定</h2><button id="closeSettings" type="button" aria-label="閉じる">閉じる</button></header>
+<div class="modal-body">
+<div class="section"><h3>現在の保存先</h3><div class="activeSource"><strong id="sourceName"></strong><span class="hint" id="sourceDetail"></span></div><p id="settingsMsg" class="hint" role="status"></p></div>
+<div class="section"><h3>保存先を変更</h3><div class="actions"><button id="browserBtn">このブラウザ</button><button id="folderBtn">フォルダを選択</button></div><p class="hint" id="folderHint">PC上のフォルダ（Synology Drive・Google Drive同期フォルダを含む）へ tasks.json を保存できます。同期フォルダは原則1台で編集してください。</p></div>
+<div class="section"><h3>Google Drive</h3><p class="hint">スマホ・PCで同じファイルを開けます。初回はHTTPSでの配信とGoogle Cloudの設定が必要です。</p>
+<details class="config"><summary>初期設定</summary><label class="field">OAuthクライアントID<input id="clientId" placeholder="…apps.googleusercontent.com" autocomplete="off"></label><label class="field">APIキー（ファイル選択用）<input id="apiKey" autocomplete="off"></label><label class="field">Cloudプロジェクト番号<input id="projectNumber" inputmode="numeric" autocomplete="off"></label><button id="saveConfig">設定を保存</button><p class="hint">Drive API・Picker APIを有効にし、Webアプリのクライアントに配信元を登録してください。OAuthクライアントシークレットは不要です。<a href="https://developers.google.com/workspace/drive/picker/guides/web-picker?hl=ja" target="_blank" rel="noopener">公式設定資料</a></p></details>
+<div class="actions"><button id="authBtn">Googleに接続</button><button id="createDrive">新規ファイルを作成</button><button id="pickDrive">既存ファイルを開く</button><button id="disconnect">認証を解除</button></div><p class="hint" id="driveHint"></p></div>
+<div class="section"><h3>データの入出力</h3><div class="actions"><button id="exportBtn">JSON書き出し</button><button id="importBtn">JSON読み込み</button><input class="file-input" id="importFile" type="file" accept=".json,application/json"></div><p class="hint">書き出したファイルはメモ帳で確認できます。読み込みは現在の保存先のデータを置き換えます。</p></div>
+</div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const copy=v=>JSON.parse(JSON.stringify(v));
+const now=()=>new Date().toISOString();
+const uid=()=>globalThis.crypto?.randomUUID?.() || 't-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const blank=()=>({schemaVersion:2,revision:0,updatedAt:now(),tasks:[]});
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const sameTasks=(a,b)=>equal(a.tasks,b.tasks);
+function validate(v){
+ if(!v||![1,2].includes(v.schemaVersion)||!Number.isSafeInteger(v.revision)||v.revision<0||!validTime(v.updatedAt)||!Array.isArray(v.tasks))throw Error('対応していないJSON形式です（schemaVersion: 1 / 2）。');
+ const ids=new Set();
+ const tasks=v.tasks.map((t,i)=>{
+ if(!t||typeof t.id!=='string'||!t.id||ids.has(t.id)||typeof t.title!=='string'||!t.title.trim()||t.title.length>2000||typeof t.completed!=='boolean'||!validTime(t.createdAt)||!validTime(t.updatedAt))throw Error('不正なタスク、またはIDの重複があります。');
+ ids.add(t.id);return {rank:Number.isFinite(t.rank)?t.rank:i*1024,today:t.today===true,star:t.star===true,c:[0,1,2,3].includes(t.c)?t.c:3,id:t.id,title:t.title,completed:t.completed,createdAt:t.createdAt,updatedAt:t.updatedAt};
+ });
+ return {schemaVersion:2,revision:v.revision,updatedAt:v.updatedAt,tasks};
+}
+function validTime(v){return typeof v==='string'&&Number.isFinite(Date.parse(v));}
+function serialize(v){return JSON.stringify(v,null,2)+'\n';}
+function merge(base,local,remote,resolve){
+ const b=new Map(base.tasks.map(t=>[t.id,t])),l=new Map(local.tasks.map(t=>[t.id,t])),r=new Map(remote.tasks.map(t=>[t.id,t]));
+ const result=[];
+ for(const id of new Set([...l.keys(),...r.keys(),...b.keys()])){
+ const a=b.get(id),x=l.get(id),y=r.get(id);let z;
+ if(equal(x,a))z=y;else if(equal(y,a)||equal(x,y))z=x;else z=resolve(x,y);
+ if(z)result.push(z);
+ }
+ return {...remote,tasks:result};
+}
+function resolveConflict(local,remote){
+ const desc=t=>t?t.title+'（'+(t.completed?'完了':'未完了')+'）':'削除';
+ const choice=prompt('同じタスクが別の端末で変更されました。\n1: この端末  '+desc(local)+'\n2: 保存先  '+desc(remote)+'\n1 または 2 を入力してください。キャンセルで保存を保留します。');
+ if(choice==='1')return local;if(choice==='2')return remote;throw Error('競合の解決待ちです。再試行してください。');
+}
+let db,state={mode:'browser',data:blank(),base:blank(),browserData:null,dirty:false,config:{},fileId:null,handle:null,fileName:null},ready=false,storageOK=true,filter=0,editing=null,undo=null,undoTimer,composing=false,token=null,expires=0,tokenClient=null,chain=Promise.resolve(),busy=0,issue='',info='',timer,refreshQueued=false;
+function openDb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(Error('IndexedDB未対応'));const q=indexedDB.open('todo-a1-v2',1);q.onupgradeneeded=()=>q.result.createObjectStore('app');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);q.onblocked=()=>rej(Error('他の画面でデータを使用中'));});}
+function getState(){return new Promise((res,rej)=>{const q=db.transaction('app','readonly').objectStore('app').get('state');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+async function persist(){if(!db){storageOK=false;return false;}try{await new Promise((res,rej)=>{const tr=db.transaction('app','readwrite');tr.objectStore('app').put(state,'state');tr.oncomplete=res;tr.onerror=()=>rej(tr.error);tr.onabort=()=>rej(tr.error);});storageOK=true;return true;}catch(e){storageOK=false;return false;}}
+function source(){return state.mode==='folder'?'指定フォルダ':state.mode==='drive'?'Google Drive':'このブラウザ';}
+function detail(){return state.mode==='folder'?(state.handle?.name||'未選択')+'/tasks.json':state.mode==='drive'?(state.fileName||'tasks.json')+'（ID: '+state.fileId+'）':'この端末のブラウザ内';}
+function status(){if(!$('status'))return;
+ const last=state.data.updatedAt?new Date(state.data.updatedAt).toLocaleString('ja-JP'):'';
+ $('sourceName').textContent=source();$('sourceDetail').textContent=detail();
+ $('status').textContent=source()+' · '+(issue?issue:state.dirty?(busy?'保存・同期中…':'未保存の変更あり'):!storageOK?'ブラウザへの記録不可（JSONを書き出してください）':busy?'確認中…':'保存済み '+last);
+ $('status').classList.toggle('bad',!!issue||state.dirty||!storageOK);
+ $('retry').hidden=!(issue||state.dirty||!storageOK);
+ $('settingsMsg').textContent=issue||info;
+ $('driveHint').textContent=token&&Date.now()<expires?'Google認証済み':'未認証（Googleに接続してください）';
+ $('warning').hidden=storageOK;
+ $('warning').textContent=!storageOK?'ブラウザの保存機能を利用できません。データをJSONで書き出してください。':'HTMLを直接開いています。ブラウザ内保存の継続性は環境によって異なります。指定フォルダまたはJSON書き出しをご利用ください。';
+ if(!window.showDirectoryPicker){$('folderBtn').disabled=true;$('folderHint').textContent='このブラウザではフォルダ選択に対応していません。PC版Chrome/Edge、またはJSON入出力をご利用ください。';}
+}
+function enqueue(fn){const operation=chain.then(async()=>{busy++;status();try{return await fn();}catch(e){issue=e.message||String(e);status();}finally{busy--;status();}});chain=operation.catch(()=>{});return operation;}
+function schedule(){clearTimeout(timer);timer=setTimeout(()=>queueRefresh(),350);}
+async function mutate(fn){fn(state.data.tasks);state.data.updatedAt=now();if(state.mode==='browser'){state.data.revision++;state.base=copy(state.data);state.browserData=copy(state.data);state.dirty=false;}else state.dirty=true;issue='';render();await persist();status();if(state.dirty)schedule();}
+function change(id,patch,offerUndo=false){enqueue(async()=>{const t=state.data.tasks.find(t=>t.id===id);if(!t)return;const old=copy(t);await mutate(()=>Object.assign(t,patch,{updatedAt:now()}));if(offerUndo)showUndo(old,copy(t));});}
+function remove(id){enqueue(async()=>{const t=state.data.tasks.find(t=>t.id===id);if(!t)return;await mutate(tasks=>tasks.splice(tasks.indexOf(t),1));showUndo(copy(t),undefined);});}
+function showUndo(old,after){undo={old,after,mode:state.mode,id:state.fileId,handle:state.handle};$('undoText').textContent=after?(after.completed?'完了にしました':'未完了に戻しました'):'削除しました';$('undoBar').hidden=false;clearTimeout(undoTimer);undoTimer=setTimeout(clearUndo,7000);}
+function clearUndo(){undo=null;$('undoBar').hidden=true;}
+$('undoBtn').onclick=()=>enqueue(async()=>{if(!undo)return;const {old,after}=undo;clearUndo();const current=state.data.tasks.find(t=>t.id===old.id);if(!equal(current,after))throw Error('タスクが既に変更されたため取り消せません。');await mutate(tasks=>{if(current)Object.assign(current,old,{updatedAt:now()});else tasks.unshift({...old,updatedAt:now()});});});
+const cats=['仕事','不動産','個人','未分類'],colors=['#2257b9','#087965','#8745ae','#637488'],bg=['#eaf1ff','#e2f6ef','#f5ebfc','#eff2f7'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+({edit:'M15 5l4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15z',plus:'M12 4v16M4 12h16',search:'M17 17l5 5M19 10a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',check:'M3 12l6 6L21 5',star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',folder:'M2 6h8l2 2h10v12H2z',day:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'}[n])+'"/></svg>';
+function choose(f,c=-1){filter=f;cat=c;query="";render()}
+function match(t,f){return [!t.completed,t.today&&!t.completed,t.star&&!t.completed,t.completed,true][f]}
+const dot=c=>'<i class="dot" style="--c:'+colors[c]+'"></i>';
+const options=c=>cats.map((n,i)=>'<option value="'+i+'" '+(i===c?'selected':'')+'>'+n+'</option>').join('');
+
+const app=$('app'),dlg=$('dlg');let cat=-1,query='',searching=false,draft='',dragged=null,visible=[],mode=0;
+const sorted=()=>state.data.tasks.slice().sort((x,y)=>x.rank-y.rank);
+function storage(){$('settingsBtn').click()}
+function render(){
+ const tasks=sorted(),focus=document.activeElement?.id,caret=document.activeElement?.selectionStart;
+const names=['未完了','今日','重要','完了','全件'],count=f=>tasks.filter(t=>match(t,f)).length;
+const button=(f,side=false)=>'<button class="'+(filter===f&&cat<0?'on':'')+'" onclick="choose('+f+')">'+(side?icon(['list','day','star','check','list'][f]):'')+names[f]+' <span>'+count(f)+'</span></button>';
+const side='<aside class="side"><div class="logo"><i>✓</i>Todo</div>'+[0,1,2,3,4].map(f=>button(f,true)).join('')+'<small>分野</small>'+cats.map((n,c)=>'<button class="'+(c===cat?'on':'')+'" onclick="choose(0,'+c+')">'+dot(c)+n+'<span>'+tasks.filter(t=>!t.completed&&t.c===c).length+'</span></button>').join('')+'<button class="store" onclick="storage()">'+icon('folder')+'保存設定</button></aside>';
+let title=cat>=0?cats[cat]:filter===0?'タスク一覧':names[filter];
+let tools='<div class="actions"><button onclick="searching=!searching;query=\'\';render();if(searching)$(\'q\').focus()">'+icon('search')+(searching?'閉じる':'検索')+'</button></div>';
+app.innerHTML='<div class="'+(mode===0?'frame':'')+'">'+(mode===0?side:'')+'<section class="body '+(false?'focus':'')+'"><div class="head"><h1>'+(mode===2?'分野別タスク':title)+'<span>'+tasks.filter(t=>match(t,filter)&&(cat<0||cat===t.c)).length+'件</span></h1>'+tools+'</div>'+(searching?'<input style="width:100%;margin-bottom:12px" id="q" placeholder="表示中のタスクを検索" value="'+esc(query)+'" oninput="query=this.value;showRows()">':'')+'<form id="add">'+icon('plus')+'<input id="new" maxlength="2000" autocomplete="off" aria-label="新しいタスク" placeholder="'+(cat>=0?cats[cat]+'に追加':filter===1?'今日やることを入力':filter===2?'重要なタスクを入力して Enter':'タスクを入力')+'" value="'+esc(draft)+'" oninput="draft=this.value"><button class="primary">追加</button></form><div class="filters '+(mode===0?'onlySmall':'')+'">'+[0,1,2,3,4].map(f=>button(f)).join('')+(mode===2?'':'<select aria-label="分野" onchange="cat=Number(this.value);render()"><option value="-1">全分野</option>'+options(cat)+'</select>')+'</div><div class="hintline">⠿ ドラッグで並べ替え　・　カレンダーで「今日」に移動</div><div id="rows" style="margin-top:14px"></div><div class="bottom"><span><span id="status" role="status"></span><button id="retry" hidden>再試行</button></span><button onclick="storage()">保存設定 ›</button></div><div id="warning" class="notice" hidden></div></section></div>';
+
+ $('retry').onclick=retrySave;
+ $('add').onsubmit=e=>{e.preventDefault();const title=$('new').value.trim();if(!title)return;
+ const task={title,id:uid(),completed:false,c:cat<0?3:cat,star:filter===2,today:filter===1,createdAt:now(),updatedAt:now()};
+ $('new').value='';draft='';query='';if(filter===3)filter=0;
+ enqueue(async()=>{await mutate(items=>{task.rank=(sorted()[0]?.rank??1024)-1024;items.unshift(task)});$('new').focus()})};
+ showRows();status();if(['new','q'].includes(focus)&&$(focus)){$(focus).focus();$(focus).setSelectionRange(caret,caret)}
+}
+function showRows(){
+ visible=sorted().filter(t=>match(t,filter)&&(cat<0||cat===t.c)&&t.title.toLowerCase().includes(query.toLowerCase()));
+ const root=$('rows');root.replaceChildren();
+ for(const today of [true,false]){
+ const group=visible.filter(t=>t.today===today);
+ if(!group.length&&!(filter===0&&cat<0&&!query))continue;
+ const h=document.createElement('h3');h.className='group';h.textContent=(today?'今日':'ほかのタスク')+'　'+group.length;root.append(h);
+ if(!group.length){const empty=document.createElement('button');empty.className='muted';empty.textContent=today?'＋ 今日やることを追加':'＋ タスクを追加';empty.onclick=()=>{choose(today?1:0);$('new').focus()};root.append(empty)}
+ group.forEach((t,i)=>{
+ const row=document.createElement('div');row.className='row'+(t.completed?' done':'');
+ row.innerHTML='<span class="grip" draggable="true" title="ドラッグで移動">⠿</span><input class="check" type="checkbox" aria-label="完了"><button class="task"></button><span class="tag" style="--c:'+colors[t.c]+';--bg:'+bg[t.c]+'">'+cats[t.c]+'</span><div class="move"><button title="上に移動" aria-label="上に移動">↑</button><button title="下に移動" aria-label="下に移動">↓</button></div><button class="plan '+(today?'active':'')+'" title="'+(today?'ほかのタスクへ':'今日に移動')+'">'+icon('day')+'</button><button class="star '+(t.star?'gold':'')+'" title="重要">'+(t.star?'★':'☆')+'</button><button class="edit" title="編集・削除">'+icon('edit')+'</button>';
+ const [grip,cb,name,tag,moves,plan,star,pencil]=row.children;
+ name.textContent=t.title;cb.checked=t.completed;cb.onchange=()=>change(t.id,{completed:cb.checked},true);
+ name.onclick=pencil.onclick=()=>editTask(t);star.onclick=()=>change(t.id,{star:!t.star});plan.onclick=()=>change(t.id,{today:!today});
+ const [up,down]=moves.children;up.disabled=!i;down.disabled=i===group.length-1;
+ up.onclick=()=>move(t.id,group[i-1].id,false);down.onclick=()=>move(t.id,group[i+1].id,true);
+ grip.ondragstart=e=>{dragged=t;e.dataTransfer.setData('text/plain',t.id);e.dataTransfer.effectAllowed='move'};
+ grip.ondragend=()=>{dragged=null;showRows()};
+ const after=e=>e.clientY>row.getBoundingClientRect().top+row.offsetHeight/2;
+ row.ondragover=e=>{if(!dragged||dragged.today!==today||dragged.id===t.id)return;e.preventDefault();row.classList.toggle('after',after(e));row.classList.toggle('before',!after(e))};
+ row.ondragleave=()=>row.classList.remove('before','after');
+ row.ondrop=e=>{e.preventDefault();if(dragged&&dragged.today===today)move(dragged.id,t.id,after(e));dragged=null};
+ root.append(row)
+ })
+ }
+ if(!root.children.length)root.innerHTML='<p class="empty">該当するタスクはありません</p>'
+}
+function move(id,target,after){return enqueue(async()=>{
+ const all=sorted(),a=all.find(t=>t.id===id),b=all.find(t=>t.id===target);
+ if(!a||!b||a===b||a.today!==b.today)return;
+ const rest=all.filter(t=>t!==a&&t.today===a.today),pos=rest.indexOf(b)+Number(after);
+ await mutate(()=>{const l=rest[pos-1]?.rank,r=rest[pos]?.rank;
+ a.rank=l==null?r-1024:r==null?l+1024:(l+r)/2;
+ if(a.rank===l||a.rank===r){rest.splice(pos,0,a);rest.forEach((t,i)=>t.rank=i*1024)}
+ a.updatedAt=now()})
+})}
+function editTask(t){editing=t;dlg.onclose=()=>{editing=null;if(state.dirty)schedule()};dlg.innerHTML='<h2>タスクの編集</h2><label>タスク名<input id="title" maxlength="2000" value="'+esc(t.title)+'"></label><label>分野<select id="category">'+options(t.c)+'</select></label><label><input type="checkbox" id="today" '+(t.today?'checked':'')+'> 今日やる</label><div class="actions"><button class="del" id="del">削除</button><button onclick="dlg.close()">キャンセル</button><button class="primary" id="save">反映</button></div>';dlg.showModal();$('save').onclick=()=>{let title=$('title').value.trim();if(!title)return;change(t.id,{title,c:+$('category').value,today:$('today').checked});dlg.close()};$('title').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('save').click()};$('del').onclick=()=>{if(confirm('このタスクを削除しますか？')){remove(t.id);dlg.close()}}}
+function requireToken(){if(!token||Date.now()>=expires){token=null;throw Error('Google認証が必要です。保存設定から接続してください。');}return token;}
+async function request(url,opts={}){
+ const t=requireToken();const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{const res=await fetch(url,{...opts,headers:{...opts.headers,Authorization:'Bearer '+t},signal:controller.signal});
+ if(res.status===401){token=null;throw Error('Google認証の期限切れです。再接続してください。');}
+ if(!res.ok)throw Error('Google Drive エラー '+res.status+'（権限・通信・ファイルの状態を確認してください）');return res;
+ }catch(e){if(e.name==='AbortError')throw Error('通信がタイムアウトしました。');throw e;}finally{clearTimeout(timeout);}
+}
+const driveUrl=id=>'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id);
+const meta=async id=>(await request(driveUrl(id)+'?fields=id,name,version,trashed')).json();
+async function readDrive(id){
+ for(let i=0;i<3;i++){
+ const a=await meta(id);if(a.trashed)throw Error('ファイルがゴミ箱にあります。');
+ const data=validate(await (await request(driveUrl(id)+'?alt=media')).json());const b=await meta(id);
+ if(a.version===b.version&&!b.trashed)return {data,version:b.version,name:b.name};
+ }throw Error('保存先が更新中です。少し待って再試行してください。');
+}
+async function writeDrive(id,data,version){
+ const before=await meta(id);if(before.trashed||before.version!==version)throw Error('保存直前に別端末の更新を検出しました。再試行してください。');
+ await request('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(id)+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:serialize(data)});
+}
+async function folderPermission(handle){if(await handle.queryPermission({mode:'readwrite'})!=='granted')throw Error('フォルダへのアクセス許可が必要です。保存設定から再選択してください。');}
+async function readFolder(handle,allowMissing=false){await folderPermission(handle);let f;try{f=await handle.getFileHandle('tasks.json');}catch(e){if(allowMissing&&e.name==='NotFoundError')return null;throw Error('tasks.json が見つかりません。原本を確認してください。');}return validate(JSON.parse(await (await f.getFile()).text()));}
+async function writeFolder(handle,data,create=false){await folderPermission(handle);const h=await handle.getFileHandle('tasks.json',{create});const w=await h.createWritable();try{await w.write(serialize(data));await w.close();}catch(e){await w.abort().catch(()=>{});throw e;}}
+async function sync(){
+ if(state.mode==='browser'){issue='';await persist();return;}
+ const external=state.mode==='drive'?await readDrive(state.fileId):{data:await readFolder(state.handle)},remote=external.data;
+ if(!state.dirty){if(!equal(remote,state.data)){state.data=copy(remote);state.base=copy(remote);if(!editing)render();}issue='';await persist();return;}
+ const next=merge(state.base,state.data,remote,resolveConflict);next.schemaVersion=2;
+ if(!sameTasks(next,remote)){
+ next.revision=Math.max(remote.revision,state.data.revision)+1;next.updatedAt=now();
+ if(state.mode==='drive')await writeDrive(state.fileId,next,external.version);else{
+ const check=await readFolder(state.handle);if(!equal(check,remote))throw Error('フォルダ内のデータが更新されました。再試行してください。');await writeFolder(state.handle,next);
+ }
+ }else{next.revision=remote.revision;next.updatedAt=remote.updatedAt;}
+ state.data=copy(next);state.base=copy(next);state.dirty=false;issue='';await persist();if(!editing)render();
+}
+function queueRefresh(){if(!ready||refreshQueued||editing||dragged!==null)return;if(state.mode==='drive'&&!token&&!state.dirty)return;refreshQueued=true;enqueue(sync).finally(()=>refreshQueued=false);}
+async function retrySave(){if(state.mode==='folder'&&state.handle){try{await state.handle.requestPermission({mode:'readwrite'});}catch(e){issue=e.message;status();}}if(state.mode==='drive'&&(!token||Date.now()>=expires)){$('settingsBtn').click();return;}queueRefresh();};
+async function canSwitch(){if(!state.dirty)return true;await sync();if(state.dirty)throw Error('未保存データがあります。再試行してください。');return true;}
+async function switchTo(mode,data,extra={}){
+ if(state.mode==='browser')state.browserData=copy(state.data);
+ state.mode=mode;state.data=copy(data);state.base=copy(data);state.dirty=false;state.fileId=null;state.fileName=null;state.handle=null;Object.assign(state,extra);if(mode==='browser')state.browserData=copy(data);
+ clearUndo();issue='';info='保存先を変更しました。';await persist();render();
+}
+function confirmOpen(data){return confirm('保存先の既存データを開きます。\n'+data.tasks.length+'件・更新 '+new Date(data.updatedAt).toLocaleString('ja-JP')+'\n現在の保存先のデータは残ります。');}
+function chooseNew(){const choice=prompt('新規の保存先です。\n1: 現在のタスクをコピー（'+state.data.tasks.length+'件）\n2: 空で開始\nキャンセルで中止','1');if(choice==='1')return copy(state.data);if(choice==='2')return blank();return null;}
+$('browserBtn').onclick=()=>enqueue(async()=>{if(state.mode==='browser')return;await canSwitch();const existing=state.browserData&&validate(state.browserData);if(existing){if(confirmOpen(existing))await switchTo('browser',existing);}else{const data=chooseNew();if(data)await switchTo('browser',data);}});
+$('folderBtn').onclick=async()=>{try{
+ const h=await window.showDirectoryPicker({mode:'readwrite',id:'todo-data'});
+ enqueue(async()=>{await canSwitch();const existing=await readFolder(h,true);if(existing){if(confirmOpen(existing))await switchTo('folder',existing,{handle:h});}else{
+ if(state.mode==='folder'&&state.handle&&await h.isSameEntry(state.handle))throw Error('現在の tasks.json が見つかりません。原本を復旧してください。');
+ const data=chooseNew();if(!data)return;if(await readFolder(h,true))throw Error('ファイルが新たに作成されています。再選択してください。');await writeFolder(h,data,true);await switchTo('folder',await readFolder(h),{handle:h});
+ }});
+ }catch(e){if(e.name!=='AbortError'){issue=e.message;status();}}};
+const scriptLoads=new Map();
+function loadScript(url){if(scriptLoads.has(url))return scriptLoads.get(url);const p=new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>{s.remove();rej(Error('Googleライブラリの読み込みに失敗しました。'));};document.head.append(s);});scriptLoads.set(url,p);p.catch(()=>scriptLoads.delete(url));return p;}
+function driveOrigin(){if(location.protocol!=='https:'&&!(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)))throw Error('Google Drive連携はHTTPS（または設定済みlocalhost）で開いてください。');}
+$('saveConfig').onclick=()=>enqueue(async()=>{if(state.mode==='drive'&&state.dirty)throw Error('未保存の変更を解決してから設定を変更してください。');const config={clientId:$('clientId').value.trim(),apiKey:$('apiKey').value.trim(),projectNumber:$('projectNumber').value.trim()};if(!config.clientId.endsWith('.apps.googleusercontent.com'))throw Error('OAuthクライアントIDを確認してください。');state.config=config;token=null;expires=0;tokenClient=null;await persist();issue='';info='Google設定を保存しました。Googleに接続してください。';status();});
+let gisReady=false;
+async function prepareGis(){driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');await loadScript('https://accounts.google.com/gsi/client');gisReady=true;}
+$('authBtn').onclick=async()=>{try{
+ driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');
+ if(!gisReady){await prepareGis();info='認証準備ができました。もう一度「Googleに接続」を押してください。';issue='';status();return;}
+ tokenClient=google.accounts.oauth2.initTokenClient({client_id:state.config.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:response=>{if(response.error){issue='Google認証に失敗しました。';status();return;}token=response.access_token;expires=Date.now()+Number(response.expires_in||3600)*1000-30000;issue='';info='Googleに接続しました。';status();if(state.mode==='drive')queueRefresh();},error_callback:e=>{issue='Google認証画面を開けませんでした。ポップアップ設定を確認してください。';status();}});
+ tokenClient.requestAccessToken({prompt:'select_account'});
+ }catch(e){issue=e.message;status();}};
+$('disconnect').onclick=()=>{const t=token;token=null;expires=0;if(t&&globalThis.google?.accounts?.oauth2)google.accounts.oauth2.revoke(t,()=>{});issue='';info='Google認証を解除しました。';status();};
+$('createDrive').onclick=()=>enqueue(async()=>{
+ requireToken();await canSwitch();const data=chooseNew();if(!data)return;
+ const boundary='todo_'+uid();const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'tasks.json',mimeType:'application/json'})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+serialize(data)+'\r\n--'+boundary+'--\r\n';
+ const created=await (await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();
+ const check=await readDrive(created.id);await switchTo('drive',check.data,{fileId:created.id,fileName:created.name});
+});
+let pickerReady=false;
+$('pickDrive').onclick=async()=>{try{
+ requireToken();const {apiKey,projectNumber}=state.config;if(!apiKey||!projectNumber)throw Error('APIキーとCloudプロジェクト番号を保存してください。');
+ if(!pickerReady){await loadScript('https://apis.google.com/js/api.js');await new Promise((res,rej)=>gapi.load('picker',{callback:res,onerror:()=>rej(Error('Pickerの読み込みに失敗しました。')),timeout:15000,ontimeout:()=>rej(Error('Pickerの読み込みがタイムアウトしました。'))}));pickerReady=true;}
+ const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setIncludeFolders(false);
+ $('settings').close();
+ new google.picker.PickerBuilder().addView(view).setOAuthToken(requireToken()).setDeveloperKey(apiKey).setAppId(projectNumber).setOrigin(location.origin).setTitle('TodoのJSONファイルを選択').setCallback(response=>{if(response.action!==google.picker.Action.PICKED)return;const id=response.docs[0].id;enqueue(async()=>{await canSwitch();const result=await readDrive(id);if(confirmOpen(result.data))await switchTo('drive',result.data,{fileId:id,fileName:result.name});});}).build().setVisible(true);
+ }catch(e){issue=e.message;status();}};
+$('settingsBtn').onclick=()=>{const config=state.config||{};$('clientId').value=config.clientId||'';$('apiKey').value=config.apiKey||'';$('projectNumber').value=config.projectNumber||'';status();$('settings').showModal();if(config.clientId&&location.protocol==='https:')prepareGis().catch(()=>{});};
+$('closeSettings').onclick=()=>$('settings').close();
+$('exportBtn').onclick=()=>enqueue(()=>{const blob=new Blob([serialize(state.data)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tasks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);info='JSONを書き出しました（端末のダウンロード先を確認してください）。';status();});
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async()=>{const file=$('importFile').files[0];$('importFile').value='';if(!file)return;enqueue(async()=>{if(file.size>5*1024*1024)throw Error('5MBを超えるJSONは読み込めません。');const data=validate(JSON.parse(await file.text()));if(!confirm('現在の保存先を '+data.tasks.length+'件のデータで置き換えますか？\n必要な場合は先にJSONを書き出してください。'))return;await canSwitch();clearUndo();await mutate(tasks=>tasks.splice(0,tasks.length,...data.tasks));});};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueRefresh();});
+window.addEventListener('online',queueRefresh);
+window.addEventListener('beforeunload',e=>{if(state.dirty||!storageOK){e.preventDefault();e.returnValue='';}});
+setInterval(()=>{if(!document.hidden&&state.mode!=='browser'&&!issue.includes('競合の解決待ち'))queueRefresh();},30000);
+(async()=>{try{db=await openDb();const saved=await getState();if(saved){saved.data=validate(saved.data);saved.base=validate(saved.base);state={...state,...saved};}else await persist();}
+ catch(e){storageOK=false;issue='保存データの読み込みに失敗しました。JSON書き出しで退避してください。';db=null;}
+ ready=true;render();if(state.mode==='folder')queueRefresh();else if(state.mode==='drive'){issue='Googleに再接続してください。';status();}})();
+</script>
+</body>
+</html>
