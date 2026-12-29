@@ -95,8 +95,11 @@ function detail(){return state.mode==='folder'?(state.handle?.name||'未選択')
 function status(){if(!$('status'))return;
  const last=state.mode==='drive'?(state.lastSync?new Date(state.lastSync).toLocaleString('ja-JP'):'未確認'):(state.data.updatedAt?new Date(state.data.updatedAt).toLocaleString('ja-JP'):'');const connected=hasToken();
  $('sourceName').textContent=source();$('sourceDetail').textContent=detail();
- $('status').textContent=source()+' · '+(state.mode==='drive'&&!connected?(state.dirty?'端末に保存・再接続待ち':'再接続が必要'):issue?issue:state.dirty?(busy?'保存・同期中…':'同期待ち（端末に保存済み）'):!storageOK?'ブラウザへの記録不可（JSON書き出し）':busy?'確認中…':(state.mode==='drive'?'同期済み ':'保存済み ')+last);
+ $('status').textContent=source()+' · '+(state.mode==='drive'&&!connected?(authPending?'Googleに接続中…':issue||(state.dirty?'端末に保存・再接続待ち':'再接続が必要')):issue?issue:state.dirty?(busy?'保存・同期中…':'同期待ち（端末に保存済み）'):!storageOK?'ブラウザへの記録不可（JSON書き出し）':busy?'確認中…':(state.mode==='drive'?'同期済み ':'保存済み ')+last);
  $('status').classList.toggle('bad',!!issue||state.dirty||!storageOK||(state.mode==='drive'&&!connected));
+ const reconnect=state.mode==='drive'&&!connected;
+ $('retry').disabled=authPending;
+ $('retry').textContent=authPending?'接続中…':reconnect?'再接続':'再試行';
  $('retry').hidden=!(issue||state.dirty||!storageOK||(state.mode==='drive'&&!connected));
  $('settingsMsg').textContent=issue||info;$('settingsMsg').classList.toggle('error',!!issue);
  const linked=state.mode==='drive',cloud=$('driveState');cloud.textContent=linked?(connected?(issue?'同期エラー（データは端末に保持）':state.dirty?'同期待ち':busy?'同期確認中…':'共有データを使用中'):'オフライン・再接続待ち'):(connected?'認証済み・共有データ未選択':'Google Drive未接続');cloud.className='drive-state '+(linked&&connected&&!issue&&!state.dirty?'ok':linked||connected?'warn':'');
@@ -203,13 +206,13 @@ function editTask(t){editing=t;dlg.onclose=()=>{editing=null;if(state.dirty)sche
 function hasToken(){return !!token&&Date.now()<expires;}
  function tokenKey(){return 'todo-drive-session-v1:'+state.config.clientId}
  function rememberToken(){try{sessionStorage.setItem(tokenKey(),JSON.stringify({token,expires}));}catch(e){}}
- function clearToken(){try{sessionStorage.removeItem(tokenKey())}catch(e){}token=null;expires=0;tokenClient=null;}
+ function clearToken(){try{sessionStorage.removeItem(tokenKey())}catch(e){}token=null;expires=0;}
  function restoreToken(){try{const saved=JSON.parse(sessionStorage.getItem(tokenKey())||'null');if(saved&&typeof saved.token==='string'&&saved.expires>Date.now()){token=saved.token;expires=saved.expires}else clearToken()}catch(e){clearToken()}}
- function requireToken(){if(!hasToken()){clearToken();throw Error('Google認証が必要です。保存設定から再接続してください。');}return token;}
+ function requireToken(){if(!hasToken()){clearToken();throw Error('Google認証が必要です。再接続してください。');}return token;}
 async function request(url,opts={}){
  const t=requireToken();const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
  try{const res=await fetch(url,{...opts,headers:{...opts.headers,Authorization:'Bearer '+t},signal:controller.signal});
- if(res.status===401){clearToken();throw Error('Google認証の期限切れです。再接続してください。');}
+ if(res.status===401){if(token===t)clearToken();throw Error('Google認証の期限切れです。再接続してください。');}
  if(!res.ok)throw Error('Google Drive エラー '+res.status+'（権限・通信・ファイルの状態を確認してください）');return res;
  }catch(e){if(e.name==='AbortError')throw Error('通信がタイムアウトしました。');throw e;}finally{clearTimeout(timeout);}
 }
@@ -243,7 +246,7 @@ async function sync(){
  state.data=copy(next);state.base=copy(next);state.dirty=false;if(state.mode==='drive')state.lastSync=now();issue='';if((next.conflicts||[]).length>oldCount)info='同時編集を統合しました。異なる変更内容は「同時編集の履歴」に残しています。';await persist();if(!editing)render();
 }
 function queueRefresh(){if(!ready||refreshQueued||editing||dragged!==null)return;if(state.mode==='drive'&&!hasToken()){status();return;}refreshQueued=true;enqueue(sync).finally(()=>refreshQueued=false);}
-async function retrySave(){if(state.mode==='folder'&&state.handle){try{await state.handle.requestPermission({mode:'readwrite'});}catch(e){issue=e.message;status();}}if(state.mode==='drive'&&!hasToken()){$('settingsBtn').click();return;}queueRefresh();};
+async function retrySave(){if(state.mode==='folder'&&state.handle){try{await state.handle.requestPermission({mode:'readwrite'});}catch(e){issue=e.message;status();}}if(state.mode==='drive'&&!hasToken())return connectGoogle();queueRefresh();};
 async function canSwitch(){if(!state.dirty)return true;await sync();if(state.dirty)throw Error('未保存データがあります。再試行してください。');return true;}
 async function switchTo(mode,data,extra={}){
  if(state.mode==='browser')state.browserData=copy(state.data);
@@ -263,9 +266,9 @@ $('folderBtn').onclick=async()=>{try{
 const scriptLoads=new Map();
 function loadScript(url){if(scriptLoads.has(url))return scriptLoads.get(url);const p=new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>{s.remove();rej(Error('Googleライブラリの読み込みに失敗しました。'));};document.head.append(s);});scriptLoads.set(url,p);p.catch(()=>scriptLoads.delete(url));return p;}
 function driveOrigin(){if(location.protocol!=='https:'&&!(location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)))throw Error('Google Drive連携はHTTPS（または設定済みlocalhost）で開いてください。');}
-$('saveConfig').onclick=()=>enqueue(async()=>{if(state.mode==='drive'&&state.dirty)throw Error('未保存の変更を解決してから設定を変更してください。');const config={clientId:$('clientId').value.trim(),apiKey:$('apiKey').value.trim(),projectNumber:$('projectNumber').value.trim()};if(!config.clientId.endsWith('.apps.googleusercontent.com'))throw Error('OAuthクライアントIDを確認してください。');const changed=state.config.clientId!==config.clientId;if(changed){clearToken();driveFiles=null;}state.config=config;await persist();issue='';info=hasToken()?'設定を保存しました。認証は継続しています。':'Google設定を保存しました。Googleに接続してください。';status();});
-let gisReady=false;
-async function prepareGis(){driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');await loadScript('https://accounts.google.com/gsi/client');gisReady=true;}
+$('saveConfig').onclick=()=>enqueue(async()=>{if(state.mode==='drive'&&state.dirty)throw Error('未保存の変更を解決してから設定を変更してください。');const config={clientId:$('clientId').value.trim(),apiKey:$('apiKey').value.trim(),projectNumber:$('projectNumber').value.trim()};if(!config.clientId.endsWith('.apps.googleusercontent.com'))throw Error('OAuthクライアントIDを確認してください。');const changed=state.config.clientId!==config.clientId;if(changed){clearToken();driveFiles=null;clearTimeout(authTimer);tokenClient=null;authPending=false;}state.config=config;await persist();issue='';info=hasToken()?'設定を保存しました。認証は継続しています。':'Google設定を保存しました。Googleに接続してください。';status();});
+
+async function prepareGis(){driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');await loadScript('https://accounts.google.com/gsi/client');}
 async function findDriveFiles(){
  requireToken();filesLoading=true;driveFilesError='';$('fileHelp').textContent='共有データを確認中…';status();try{let files=[],page='';do{const q=new URLSearchParams({q:"trashed = false and name = 'tasks.json'",fields:'nextPageToken,files(id,name,modifiedTime)',pageSize:'100',orderBy:'modifiedTime desc'});if(page)q.set('pageToken',page);const response=await (await request('https://www.googleapis.com/drive/v3/files?'+q)).json();files.push(...(response.files||[]));page=response.nextPageToken||'';}while(page);driveFiles=files;renderDriveFiles();return files}catch(e){driveFiles=null;driveFilesError=e.message;$('fileHelp').textContent='共有データを取得できませんでした。'+e.message;throw e}finally{filesLoading=false;status()}
  }
@@ -273,14 +276,45 @@ async function findDriveFiles(){
  function openSharedFile(id){return enqueue(async()=>{await canSwitch();const result=await readDrive(id);if(state.mode==='drive'&&state.fileId===id){await sync();return}if(state.data.tasks.length&&!confirm('Google Driveの共有データ（'+result.data.tasks.length+'件）を開きます。現在の端末データは元の保存先に残ります。続行しますか？'))return;await switchTo('drive',result.data,{fileId:id,fileName:result.name});renderDriveFiles();$('driveFiles').hidden=true;info='共有データの同期を開始しました。';status()})}
  $('openShared').onclick=()=>enqueue(async()=>{const files=await findDriveFiles();if(files.length===1&&state.mode!=='drive'&&state.data.tasks.length===0){const result=await readDrive(files[0].id);await switchTo('drive',result.data,{fileId:files[0].id,fileName:result.name});$('driveFiles').hidden=true;info='共有データの同期を開始しました。';status()}});
  $('syncNow').onclick=()=>queueRefresh();
- function authComplete(){authPending=false;clearTimeout(authTimer);status()}
- $('authBtn').onclick=async()=>{if(hasToken()||authPending)return;try{
-  driveOrigin();if(!state.config.clientId)throw Error('初期設定でOAuthクライアントIDを保存してください。');
-  if(!gisReady){authPending=true;status();await prepareGis();authPending=false;info='認証準備ができました。もう一度「Googleに接続」を押してください。';issue='';status();return;}
-  authPending=true;issue='';info='Google認証画面でアカウントを選択してください。';status();authTimer=setTimeout(()=>{authComplete();info='認証画面が閉じた場合は再接続してください。';status()},120000);
-  tokenClient=google.accounts.oauth2.initTokenClient({client_id:state.config.clientId,scope:'https://www.googleapis.com/auth/drive.file',callback:response=>{authComplete();if(response.error||!response.access_token){issue='Google認証に失敗しました。';status();return;}token=response.access_token;expires=Date.now()+Number(response.expires_in||3600)*1000-30000;rememberToken();issue='';info='Googleに接続しました。';status();if(state.mode==='drive'){queueRefresh()}else {$('openShared').click()}},error_callback:e=>{authComplete();issue='Google認証画面が閉じたか、ポップアップが開けませんでした。';status();}});
-  tokenClient.requestAccessToken({prompt:'select_account'});
- }catch(e){authComplete();issue=e.message;status();}};
+async function connectGoogle(){
+ if(hasToken()||authPending)return;
+ authPending=true;issue='';status();
+ const clientId=state.config.clientId;
+ const finish=message=>{
+  clearTimeout(authTimer);
+  tokenClient=null;authPending=false;issue=message;status();
+ };
+ try{
+  driveOrigin();
+  if(!clientId)throw Error('保存設定でOAuthクライアントIDを保存してください。');
+  if(!window.google?.accounts?.oauth2)await prepareGis();
+  if(clientId!==state.config.clientId)return finish('設定が変わりました。再接続してください。');
+  const reconnect=state.mode==='drive';
+  const client=google.accounts.oauth2.initTokenClient({
+   client_id:clientId,scope:'https://www.googleapis.com/auth/drive.file',
+   callback:response=>{
+    if(tokenClient!==client)return;
+    if(response.error||!response.access_token)return finish('Google認証に失敗しました。再接続してください。');
+    token=response.access_token;
+    expires=Date.now()+Number(response.expires_in||3600)*1000-30000;
+    rememberToken();
+    info='Googleに接続しました。';finish('');
+    if(state.mode==='drive'){
+     // 復帰時の定期同期と重なっても、新しい認証で必ず同期する。
+     enqueue(async()=>{if(state.mode==='drive'&&hasToken())await sync();});
+    }else $('openShared').click();
+   },
+   error_callback:error=>{
+    if(tokenClient!==client)return;
+    finish(error.type==='popup_failed_to_open'?'ポップアップを許可して再接続してください。':'認証が中断されました。再接続してください。');
+   }
+  });
+  tokenClient=client;
+  authTimer=setTimeout(()=>finish('認証がタイムアウトしました。再接続してください。'),120000);
+  client.requestAccessToken({prompt:reconnect?'':'select_account'});
+ }catch(e){finish(e.message);}
+}
+$('authBtn').onclick=connectGoogle;
  $('disconnect').onclick=()=>{clearToken();driveFiles=null;$('driveFiles').hidden=true;issue='';info='このタブのGoogle認証を解除しました。データは残っています。';status();};
 $('createDrive').onclick=()=>enqueue(async()=>{
  requireToken();await canSwitch();const files=await findDriveFiles();if(files.length){info='既存の共有データがあります。新規作成せずに共有データを開いてください。';status();return}const data=copy(state.data);if(!confirm('現在のタスク '+data.tasks.length+'件をGoogle Driveに保存しますか？'))return;
